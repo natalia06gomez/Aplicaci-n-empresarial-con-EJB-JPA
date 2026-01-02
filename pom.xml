@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.tuuni</groupId>
+  <artifactId>StudentApp-ear</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>ear</packaging>
+
+  <name>StudentApp-ear</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Si estás con JDK 21 cambia 17 -> 21 -->
+    <maven.compiler.release>17</maven.compiler.release>
+  </properties>
+
+  <dependencies>
+    <!-- EJB dentro del EAR -->
+    <dependency>
+      <groupId>com.tuuni</groupId>
+      <artifactId>StudentApp-ejb</artifactId>
+      <version>${project.version}</version>
+      <type>ejb</type>
+    </dependency>
+
+    <!-- WAR dentro del EAR -->
+    <dependency>
+      <groupId>com.tuuni</groupId>
+      <artifactId>StudentApp-web</artifactId>
+      <version>${project.version}</version>
+      <type>war</type>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+
+      <!-- Por estabilidad con NetBeans/Maven -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.12.1</version>
+        <configuration>
+          <release>${maven.compiler.release}</release>
+          <encoding>${project.build.sourceEncoding}</encoding>
+        </configuration>
+      </plugin>
+
+      <!-- Empaquetado EAR -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-ear-plugin</artifactId>
+        <version>3.3.0</version>
+        <configuration>
+          <!-- EAR 7 es lo típico para Java EE 7+, y Payara lo maneja bien -->
+          <earVersion>7</earVersion>
+
+          <!-- Donde se ponen libs si algún día agregas -->
+          <defaultLibBundleDir>lib</defaultLibBundleDir>
+
+          <modules>
+            <ejbModule>
+              <groupId>com.tuuni</groupId>
+              <artifactId>StudentApp-ejb</artifactId>
+            </ejbModule>
+
+            <webModule>
+              <groupId>com.tuuni</groupId>
+              <artifactId>StudentApp-web</artifactId>
+
+              <!-- Mejor sin slash -->
+              <contextRoot>StudentApp</contextRoot>
+            </webModule>
+          </modules>
+        </configuration>
+      </plugin>
+
+    </plugins>
+  </build>
+
+</project>
